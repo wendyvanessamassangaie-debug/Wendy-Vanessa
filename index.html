@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset='utf-8'>
+  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+  <title>wendy vanessa port</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+  <link rel="stylesheet" href="galeria2.html">
+  <script src='main.js'></script>
+</head>
+
+<body>
+  <style>
+   
+    /* Reset e variáveis */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg-dark: #0f0f0f;
+      --text-light: #f5f5f5;
+      --primary: #6366f1;
+      /* Indigo-500 */
+      --primary-light: #818cf8;
+      --white: #ffffff;
+      --gray: #a0aec0;
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Cabeçalho */
+    .header {
+      padding: 1.5rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background-color: rgba(15, 15, 15, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+
+    .foto-perfil {
+      text-align: center;
+      width: 300px;
+      height: 300px;
+      margin-left: 20px;
+      margin-top: 150px;
+      border-radius: 150px;
+      border: 4px solid gray;
+      box-shadow: 0 4px 10px rgb(120, 83, 155);
+      animation: subirDescer 5s infinite ease-in-out;
+      position: relative;
+    }
+
+    @keyframes subirDescer {
+
+      0%,
+      50% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes typing { /* Animação de escrever*/
+      from {
+        width: 3ch;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    }
+
+    .hero-content {
+      margin-right: 100px;
+    }
+
+
+    /* esse é o H1 */ .typing { 
+      font-weight: 600;
+      width: 29ch;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: right;
+      margin-top: -250px;
+      margin-left: 480px;
+      animation: typing 1.7s steps(29) infinite alternate-reverse; /* Isso aciona a animação de escrever */
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      margin-left: 480px;
+    }
+
+    /* Botões */
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-left: 400px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      transform: translateY(-2px);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: 4px 4px 2rex var(--gray);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: var(--white);
+      box-shadow: 4px 4px 2rex var(--bg-dark);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      background-color: #121212;
+    }
+
+    .footer p {
+      margin-bottom: 1rem;
+      color: var(--gray);
+    }
+
+    .social-links {
+      margin: 1.5rem 0;
+    }
+
+    .social-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin: 0 0.75rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .tagline {
+        font-size: 1.1rem;
+      }
+
+      .nav-menu {
+        gap: 1.25rem;
+      }
+
+      .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .nav-brand {
+        font-size: 1.25rem;
+      }
+
+      .nav-menu {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+
+    }
+  </style>
+  <header class="header">
+    <nav class="navbar">
+      <div class="nav-brand">Wendy Vanessa</div>
+      <ul class="nav-menu">
+        <li><a href="#inicio"><I>Início</I></a></li>
+        <li><a href="#sobre"><I>Sobre</I></a></li>
+        <li><a href="#projetos"><I>Projetos</I></a></li>
+        <li><a href="#habilidades"><I>Habilidades</I></a></li>
+        <li><a href="galeria-itro.html"><I>Galeria</I></a></li>
+        <li><a href="#Contacto"><I>Contacto</I></a></li>
+       
+      </ul>
+    </nav>
+  </header>
+  <main id="inicio" class="cabeçalho">
+    <img src="IMG-20250324-WA0090.jpg" alt="foto da Wendy Vanessa" class="foto-perfil" width="180" height="200">
+
+    <div class="hero-content">
+      <div class="typing">
+        <h1>Wendy Vanessa</h1>
+      </div>
+      <p class="tagline">Desenvolvedora Front-End | Criando experiências digitais intuitivas e visualmente impactantes
+      </p>
+      <div class="cta-buttons">
+        <a target="_blank" href="CURRICULUM VITAE- Wendy Vanessa Helio Massangaie.pdf"
+          class="btn">Ver meu CV</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Conecte-se comigo:</p>
+    <div class="social-links">
+      <a href="https://github.com/seu-usuario" target="_blank" aria-label="GitHub">🔗 GitHub</a>
+      <a href="https://linkedin.com/in/seu-usuario" target="_blank" aria-label="LinkedIn">🔗 LinkedIn</a>
+      <a href="mailto:seuemail@example.com" aria-label="Email">✉️ Email</a>
+    </div>
+    <p class="copyright">© 2025 Wendy Vanessa. Todos os direitos reservados.</p>
+  </footer>
+
+  <!--SOBRE-->
+  <section id="sobre" class="sobre">
+    <h2 class="sobre-titulo">Sobre mim</h2>
+    <div class="sobre-caixa">
+      <div>
+        <img class="img-sobre" src="IMG-20250324-WA0090.jpg" alt="">
+      </div>
+      <div>
+        <p class="sobre-paragrafo">
+          Ola, Sou uma desenvolvedora front-end focada em criar interfaces simples, rápidas e responsivas.
+          Gosto de transformar desafios em soluções visuais claras, usando HTML, CSS, JavaScript e ferramentas modernas
+          do
+          ecossistema web. Valorizo código limpo, boa usabilidade e designs que fazem sentido. Estou sempre a explorar
+          novas tecnologias e a melhorar as minhas habilidades para entregar experiências digitais de qualidade.
+        </p>
+        <div class="btn-sobre-div"><a href="c:\Users\Helio Massangaie\Downloads\ChatGPT Image 10_12_2025, 12_54_24.png"><button class="btn-sobre">Saber mais</button></a></div>
+      </div>
+    </div>
+  </section>
+  <style>
+    .sobre {
+      padding: 6rem 2rem;
+    }
+
+    .sobre-titulo {
+      font-size: 3rem;
+      color: var(--claro);
+      text-align: center;
+    }
+
+    .btn-sobre-div {
+      margin-left: 100px;
+      margin-top: 30px;
+    }
+
+    .btn-sobre {
+      width: 250px;
+      padding: 1rem;
+      border: none;
+      background-color: #6366f1;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .sobre-caixa {
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1px solid var(--vidro);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.05);
+      transition: all 1s ease;
+    }
+
+    .sobre-caixa:hover {
+      transform: translateX(-20px);
+      box-shadow: 4px 4px 5rex #818cf8;
+    }
+
+    .sobre-paragrafo {
+      text-align: center;
+      font-size: 1rem;
+
+    }
+  </style>
+  <!--PROJECTOS-->
+
+  <section id="projetos" class="projetos">
+    <h2 class="projectos-titulo">Meus Projectos</h2>
+    <div class="projetos-caixa">
+      <a href="">
+        <div class="projectos-card">
+          <img src="ChatGPT Image 27_11_2025, 01_33_56.png" alt="Projecto 1" class="projectos-imagem">
+          <h3 class="info-projetos">Loja online</h3>
+          <p class="paragrafo-projectos">Criei uma loja online simples para apresentar produtos de beleza da Wendy
+            Exclusive.
+            Trabalhei o layout com HTML e CSS, focando num design limpo, cards de produtos e responsividade.
+            O projeto ajudou-me a praticar organização visual e interfaces de venda.</p>
+        </div>
+      </a>
+
+      <a href="">
+        <div class="projectos-card">
+          <img src="ChatGPT Image 27_11_2025, 01_42_56.png" alt="Projecto 2" class="projectos-imagem">
+          <h3 class="info-projetos">Jovens com Proposito</h3>
+          <p class="paragrafo-projectos">Jovens com Propósito ✝️🎯
+            Aqui a gente cava fundo! 💪
+            Não estamos só ouvindo — estamos vivendo a Palavra e construindo nossa vida sobre a Rocha firme que é Jesus.
+            Tempestade vem? A gente continua de pé!
+            Vem com a gente praticar, crescer e viver com propósito! 🙌🔥
+          </p>
+        </div>
+      </a>
+
+      <a href="">
+        <div class="projectos-card">
+          <img src="Morango-refrigerante-foregroundBlur.png" alt="Projecto 3" class="projectos-imagem">
+          <h3 class="info-projetos">Foodie deligth</h3>
+          <p class="paragrafo-projectos">Página dedicada a receitas e pratos deliciosos, com layout moderno e
+            responsivo.
+            Inclui cards de receitas, imagens apetitosas e filtros simples por categoria.
+            Desenvolvida com HTML, CSS e JavaScript, focando na organização de conteúdo e experiência do utilizador.</p>
+        </div>
+      </a>
+  </section>
+
+  <style>
+    /*PROJECTOS*/
+    .projectos {
+      padding: 6rem 2rem;
+    }
+
+    .projectos-titulo {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+
+    }
+
+    .projectos-card:hover {
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .projetos-caixa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .projectos-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      backdrop-filter: blur(5px);
+      border: 1px solid var(--vidro);
+      overflow: hidden;
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .projectos-imagem {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+
+    .info-projetos {
+      margin-bottom: 5px;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    }
+
+    .info-projetos :hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    }
+
+    .paragrafo-projectos {
+      color: rgba(226, 232, 240, 0.8);
+      line-height: 1.25rem;
+      padding: 0.5rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--white);
+    }
+  </style>
+
+
+  <style>
+    .sobre {
+      padding: 6rem 2rem;
+    }
+
+    .sobre-titulo {
+      font-size: 3rem;
+      color: var(--claro);
+      text-align: center;
+    }
+
+    .sobre-caixa {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row-reverse;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 16px;
+      border: 1px solid var(--vidro);
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .img-sobre {
+      width: 300px;
+      border-radius: 16px;
+    }
+
+    .sobre-paragrafo {
+      text-align: left;
+      font-size: 1rem;
+      width: 400px;
+    }
+
+    .projectos {
+      padding: 6rem 2rem;
+    }
+
+    .projectos-titulo {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+
+    }
+
+    .projectos-card:hover {
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .projetos-caixa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .projectos-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      backdrop-filter: blur(5px);
+      border: 1px solid var(--vidro);
+      overflow: hidden;
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .projectos-imagem {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .info-projetos {
+      margin-bottom: 5px;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+
+    }
+
+    .info-projetos :hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    }
+
+    .paragrafo-projectos {
+      color: rgba(226, 232, 240, 0.8);
+      line-height: 1.25rem;
+
+    }
+  </style>
+
+
+  <!-- Habilidades -->
+  <section class="habilidades" id="habilidades">
+
+    <div class="box-habilidades">
+      <h2 class="title-habilidades">Minhas Habilidades</h2>
+      <div class="habilidade-item">
+        HTML
+        <div class="html"> 100%</div>
+        CSS
+        <div class="css"> 80%</div>
+        JavaScript
+        <div class="JavaScript"> 20%</div>
+      </div>
+    </div><br><br>
+
+    
+    
+</style>
+    <!-- Estilizando habilidades -->
+
+    <style>
+      .box-habilidades {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: #6366f1;
+      }
+
+      .box-habilidades :hover{
+      transform: translateX(-20px);
+      box-shadow: 4px 4px 5rex #818cf8;
+    }
+      .habilidade-item {
+        width: 450px;
+        height: 200px;
+        border: 1px solid var(--gray);
+        padding: 2rem 5rem;
+        border-radius: 10px;
+      }
+
+      .habilidades {
+        padding: 10rem 2rem;
+      }
+
+      .title-habilidades {
+        font-size: 2.8rem;
+        color: var(--claro);
+        text-align: center;
+      }
+
+      .html {
+        width: 320px;
+        height: 18px;
+        background-color: var(--gray);
+        border: none;
+        border-radius: 16px;
+        font-size: 14px;
+        text-align: center;
+        color: var(--primary);
+      }
+
+
+      .css {
+        width: 200px;
+        height: 18px;
+        background-color: var(--gray);
+        border: none;
+        border-radius: 16px;
+        font-size: 14px;
+        text-align: center;
+        color: var(--primary);
+      }
+
+
+      .JavaScript {
+        width: 80px;
+        height: 18px;
+        background-color: var(--gray);
+        border: none;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--primary);
+      }
+    </style>
+
+  </section>
+
+        <hr style="width: 5%; margin-left: auto;margin-right: auto;height: 3px;" color="white">
+        <br>
+
+
+  <!--CONTACTO-->
+    <section id="Contacto">
+      <h2 class="projectos-titulo">Contacto</h2>
+      <form>
+        <div class="form-caixa">
+          <label>Nome</label>
+          <div><input placeholder="Digite seu nome" class="campo-form" type="text" required></div>
+          <label>Email</label>
+          <div><input placeholder="Digite seu email" class="campo-form" type="email" name="" id="" required></div>
+          <label>Mensagem</label>
+          <div><textarea required class="textarea" placeholder="Digite sua Mensagem" name="" id="" rows="6"></textarea></div>
+          <div><button type="submit" class="btn-form">Enviar</button></div>
+        </div>
+      </form>
+    </section>
+
+
+    <style>
+
+      label{
+        font-size: 1.5rem;
+      }
+      form{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+      }
+
+      .form-caixa{
+        width: 470px;
+        height: 450px;
+        border: 2px solid #6366f1;
+        margin: 0 auto;
+        border-radius: 1rem;
+        padding: 5rem;
+        background-color: #15151a;
+        box-shadow: 4px 14px 16px #6366f1;
+      }
+
+      .campo-form{
+        padding: 0.6rem;
+        width: 300px;
+        background-color: #a0aec0;
+        border-radius: 10px;
+        border: none;
+      }
+
+      .btn-form{
+        padding: 0.4rem;
+        height: 40px;
+        background-color: #6366f1;
+        border: none;
+        font-weight: 600;
+        width: 300px;
+        border-radius: 10px;  
+        margin-top: 20px;
+        cursor: pointer;
+      }
+
+      .btn-form:focus{
+        outline: none;
+        border: 2px solid #1a1a1a;
+      }
+
+      .textarea{
+        width: 300px;
+        border-radius: 10px;
+        background-color: #a0aec0;
+      }
+
+    </style>
+
+</body>
+
+</html>
